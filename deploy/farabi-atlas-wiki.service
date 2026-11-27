@@ -1,0 +1,12 @@
+[Unit]
+Description=Farabi Atlas wiki içerik üretimi
+After=network-online.target ollama.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+User=ata
+WorkingDirectory=/home/ata/farabi/tahtaatlasfarabi
+EnvironmentFile=-/home/ata/farabi/tahtaatlasfarabi/var/wiki-proxy.env
+ExecStart=/home/ata/farabi/tahtaatlasfarabi/.venv/bin/python scripts/wiki_generate.py --limit 100 --retry
+Nice=10

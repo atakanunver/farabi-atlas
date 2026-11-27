@@ -55,8 +55,8 @@ export class SvgAdapter extends MapBase implements FarabiMap{
    if(interactive){const title=el('title');title.textContent=this.labels?p.name_tr:'Coğrafi hedef';n.append(title);}this.svg.append(n);
    if(interactive&&isLine){const hit=el('path',{d:attrs.d,class:'line-hit','data-id':p.id});this.svg.append(hit);}
    const center=(isPoint?(f.geometry as GeoJSON.Point).coordinates:p.center) as [number,number];
-   if(interactive&&this.labels&&(this.globe?geoDistance(center,[-this.rotation[0],-this.rotation[1]])<1.5:true)){
-    const xy=this.projection(center);if(xy&&xy[0]>0&&xy[0]<w&&xy[1]>0&&xy[1]<h&&(active.length<100||this.scaleFactor>2||p.type==='province')){const y=xy[1]+(isPoint?-12:3),en=p.name_en;const box={x:xy[0],y:en?y-6.5:y,w:Math.max(p.name_tr.length,en?.length??0)*6.5,h:en?28:15};if(!labelBoxes.some(b=>Math.abs(b.x-box.x)<(b.w+box.w)/2+5&&Math.abs(b.y-box.y)<(b.h+box.h)/2+2)){labelBoxes.push(box);const t=el('text',{x:String(box.x),y:String(y),class:'map-label','data-id':p.id});
+   if(interactive&&this.labels&&!(p.type==='province'&&this.layers.includes('mountain'))&&(this.globe?geoDistance(center,[-this.rotation[0],-this.rotation[1]])<1.5:true)){
+    const xy=this.projection(center);if(xy&&xy[0]>0&&xy[0]<w&&xy[1]>0&&xy[1]<h&&(active.length<100||this.scaleFactor>2||p.type==='province'||p.type==='mountain')){const y=xy[1]+(isPoint?-12:3),en=p.name_en;const box={x:xy[0],y:en?y-6.5:y,w:Math.max(p.name_tr.length,en?.length??0)*6.5,h:en?28:15};if(!labelBoxes.some(b=>Math.abs(b.x-box.x)<(b.w+box.w)/2+5&&Math.abs(b.y-box.y)<(b.h+box.h)/2+2)){labelBoxes.push(box);const t=el('text',{x:String(box.x),y:String(y),class:'map-label','data-id':p.id});
      // Özgün (İngilizce/yerel) ad üstte, Türkçe karşılığı altında: Prague / Prag
      if(en){const a=el('tspan',{x:String(box.x),dy:'-13'});a.textContent=en;const b=el('tspan',{x:String(box.x),dy:'13',class:'map-label-tr'});b.textContent=p.name_tr;t.append(a,b);}else t.textContent=p.name_tr;this.svg.append(t);}}
    }

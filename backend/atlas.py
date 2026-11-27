@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CATALOG=json.loads((ROOT/'public/data/catalog.json').read_text())['features']
 FEATURES={f['properties']['id']:f['properties'] for f in CATALOG}
 QUESTIONS=json.loads((ROOT/'public/data/questions.json').read_text())
-GAMES={'turkiye','komsu','bolge','dunya','tarih'}
+GAMES={'turkiye','komsu','bolge','dunya','tarih','daglar'}
 KINDS={'province','district','country','capital','river','mountain','lake','strait','desert','sea','island','peninsula'}
 
 class GameError(ValueError): pass
@@ -28,7 +28,10 @@ def make_questions(config):
  if seconds not in (0,15,30,45,60): raise GameError('Geçersiz süre.')
  provinces=[p for p in FEATURES.values() if p['type']=='province']
  out=[]
- if game=='tarih':
+ if game=='daglar':
+  examples=[('VOLKAN','Ağrı, Erciyes, Hasan veya Bitlis Nemrut volkanlarından birini seç.',['PEAK-1159105799','PEAK-1159105867','TR-DAG_021','TR-DAG_036']),('KIVRIM','Batı Karadeniz’deki kıvrım dağlarından Küre veya Ilgaz’ı seç.',['TR-DAG_041','TR-DAG_042']),('KIRIK','Ege’deki kırık dağlardan Bozdağlar’ı seç.',['TR-DAG_054']),('NEMRUT','Bitlis’teki krater gölüyle bilinen volkanik Nemrut Dağı’nı seç.',['TR-DAG_036']),('AGRI','Türkiye’nin en yüksek zirvesini taşıyan volkanik dağı seç.',['PEAK-1159105799']),('BUZUL','Buzul vadileri ve gölleri ile bilinen Doğu Karadeniz’deki Kaçkar Dağı’nı seç.',['PEAK-1159105583'])]
+  out=[{'id':'MOUNTAIN-'+id,'prompt':prompt,'targetIds':[x for x in ids if x in FEATURES],'layers':['mountain'],'scope':'turkey'} for id,prompt,ids in examples if all(x in FEATURES for x in ids)]
+ elif game=='tarih':
   out=[dict(q,layers=['province'],scope='turkey') for q in QUESTIONS if q['id'].startswith('HISTORY-')]
  elif game=='komsu':
   for p in provinces:

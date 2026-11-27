@@ -5,7 +5,7 @@ import secrets
 import sqlite3
 from pathlib import Path
 from fastapi import FastAPI,APIRouter,Depends,HTTPException,Request
-from fastapi.responses import FileResponse,RedirectResponse
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from . import atlas
 
@@ -26,6 +26,17 @@ def make_router(identity,connect,classes,demo=False,independent=False):
  @router.get('/context')
  async def context(request:Request,k=Depends(identity),c=Depends(connection)):
   return {'teacher':k['ad_soyad'],'classes':classes(c,k),'csrf':request.state.csrf,'demo':demo,'independent':independent}
+ @router.get('/wiki/{feature_id}')
+ async def wiki(feature_id:str,k=Depends(identity)):
+  if not any(f['properties']['id']==feature_id for f in atlas.CATALOG):raise HTTPException(404,'Harita nesnesi bulunamadı.')
+  lessons=atlas.ROOT/'public/data/mountain-lessons.json'
+  lesson=json.loads(lessons.read_text()).get(feature_id) if lessons.is_file() else None
+  path=Path(os.environ.get('ATLAS_WIKI_DB',str(atlas.ROOT/'var/wiki.db')))
+  if not path.is_file():return {'status':'missing','lesson':lesson}
+  with sqlite3.connect(f'{path.resolve().as_uri()}?mode=ro',uri=True) as db:
+   try:row=db.execute("SELECT summary,body,sources,updated FROM articles WHERE feature_id=? AND status='published'",(feature_id,)).fetchone()
+   except sqlite3.OperationalError:raise HTTPException(503,'Wiki veritabanı okunamadı.')
+  return {'status':'published','summary':row[0],'body':row[1],'sources':json.loads(row[2]),'updated':row[3],'lesson':lesson} if row else {'status':'missing','lesson':lesson}
  @router.post('/sessions')
  async def start(request:Request,k=Depends(identity),c=Depends(connection)):
   f=await form(request)
@@ -61,21 +72,3 @@ def standalone():
  @app.get('/')
  def root():return RedirectResponse('/kure/')
  return app
-
-def install(app):
- """Called by okul/app.py; reuses its authentication, CSRF, DB and class permissions."""
- import db
- import yetki
- from deps import rol
- from deps import TEMPLATES
- TEMPLATES.env.globals['ATLAS_ETKIN']=True
- teacher=rol('ogretmen','yonetici')
- def classes(c,k):
-  return [r[0] for r in c.execute('SELECT DISTINCT sinif FROM ogrenci ORDER BY sinif')] if k['rol']=='yonetici' else yetki.ogretmen_siniflari(c,k['id'])
- app.include_router(make_router(teacher,db.baglanti,classes))
- @app.get('/kure/',include_in_schema=False)
- def index(k=Depends(teacher)):return FileResponse(atlas.ROOT/'dist/index.html',headers={'Cache-Control':'no-store'})
- @app.get('/kure',include_in_schema=False)
- def slash():return RedirectResponse('/kure/')
- app.mount('/kure/assets',StaticFiles(directory=str(atlas.ROOT/'dist/assets')),name='atlas-assets')
- app.mount('/kure/data',StaticFiles(directory=str(atlas.ROOT/'dist/data')),name='atlas-data')

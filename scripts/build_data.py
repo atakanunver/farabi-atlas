@@ -49,6 +49,9 @@ for f in provinces:
  p=f['properties']; number=p['number']; region=next(n for n,ids in REGIONS.items() if number in ids)
  add(f'TR-{number:02}',p['name'],'province','turkey',f['geometry'],region=region,aliases=[p['name']])
 originals={f'TR-{f["properties"]["number"]:02}':shape(f['geometry']) for f in provinces}
+turkey_area=unary_union(list(originals.values()))
+def in_turkey(f):
+ return turkey_area.covers(shape(f['geometry']).representative_point())
 for f in features[:]:
  g=originals[f['id']]; f['properties']['neighbors']=[id for id,other in originals.items() if id!=f['id'] and g.intersection(other).length>.005]
 if (SOURCE/'districts.json').exists():
@@ -77,15 +80,38 @@ for f in read('rivers'):
 chosen=sorted(groups, key=lambda n:(n not in river_names,min(x['properties']['scalerank'] for x in groups[n]),n))[:60]
 for n in chosen:
  add('RIVER-'+slug(n),river_names.get(n,n),'river','world',unary_union([shape(f['geometry']) for f in groups[n]]),aliases=[n])
-for f in sorted([f for f in read('lakes') if f['properties'].get('name')],key=lambda f:f['properties']['scalerank'])[:50]:
- p=f['properties']; add('LAKE-'+slug(p['name']),p.get('name_tr') or p['name'],'lake','world',f['geometry'],aliases=[p['name']])
+lakes=sorted([f for f in read('lakes') if f['properties'].get('name')],key=lambda f:f['properties']['scalerank'])
+lake_tr={'Lake Van':'Van Gölü','Lake Tuz':'Tuz Gölü'}
+for f in lakes[:50]+[f for f in lakes if in_turkey(f)]:
+ p=f['properties']; add('LAKE-'+slug(p['name']),lake_tr.get(p['name']) or p.get('name_tr') or p['name'],'lake','world',f['geometry'],aliases=[p['name']])
+# Natural Earth 1:10m Türkiye ayrıntıları; dünya katmanıyla yinelenen göller korunur.
+if (SOURCE/'turkey-10m-lakes.json').exists():
+ names={'Eğirdir':'Eğirdir Gölü','Beyşehir':'Beyşehir Gölü','Atatürk Barajı':'Atatürk Baraj Gölü','Keban Barajı':'Keban Baraj Gölü'}
+ for f in read('turkey-10m-lakes'):
+  p=f['properties']; name=p.get('name_tr') or p.get('name')
+  if name in names: add('TR-LAKE-'+slug(name),names[name],'lake','turkey',shape(f['geometry']).intersection(turkey_area),aliases=[p.get('name') or name])
+if (SOURCE/'turkey-10m-rivers.json').exists():
+ names={'Ceyhan':'Ceyhan Nehri','Simav':'Simav Çayı','Kelkit':'Kelkit Çayı','Kiz?lirmak':'Kızılırmak','Sakarya':'Sakarya Nehri','Kura':'Kura Nehri','Byk Menderes':'Büyük Menderes','Aras':'Aras Nehri','Murat':'Murat Nehri','Evros':'Meriç Nehri'}
+ groups10={}
+ for f in read('turkey-10m-rivers'):
+  name=f['properties'].get('name')
+  if name in names: groups10.setdefault(name,[]).append(shape(f['geometry']))
+ for name,parts in groups10.items(): add('TR-RIVER-'+slug(name),names[name],'river','turkey',unary_union(parts).intersection(turkey_area),aliases=[name])
 for cls,kind,limit in [('Range/mtn','mountain',60),('Desert','desert',25),('Island','island',20),('Peninsula','peninsula',10)]:
  for f in sorted([f for f in read('regions') if f['properties']['FEATURECLA']==cls],key=lambda f:f['properties'].get('SCALERANK') or 0)[:limit]:
   p=f['properties']; add(kind.upper()+'-'+str(p['NE_ID']),p.get('NAME_TR') or p['NAME'],kind,'world',f['geometry'],aliases=[p['NAME']])
 if (SOURCE/'peaks.json').exists():
  peaks=[f for f in read('peaks') if f['properties']['featurecla']=='mountain']
- for f in sorted(peaks,key=lambda f:(f['properties'].get('scalerank',10),-f['properties'].get('elevation',0)))[:20]:
-  p=f['properties'];add('PEAK-'+str(p['ne_id']),p.get('name_tr') or p['name'],'mountain','world',f['geometry'],elevation=p['elevation'],aliases=[p['name']])
+ peak_tr={'Kizlar Sivrisi':'Kızlar Sivrisi','Uludağ Tepe':'Uludağ','Demirkazik':'Demirkazık','Kackar Dagi':'Kaçkar Dağı','Mount Ararat':'Ağrı Dağı','Erciyes Dagi':'Erciyes Dağı','Kizilkaya':'Kızılkaya'}
+ for f in sorted(peaks,key=lambda f:(f['properties'].get('scalerank',10),-f['properties'].get('elevation',0)))[:20]+[f for f in peaks if in_turkey(f)]:
+  p=f['properties'];add('PEAK-'+str(p['ne_id']),peak_tr.get(p['name']) or p.get('name_tr') or p['name'],'mountain','world',f['geometry'],elevation=p['elevation'],aliases=[p['name']])
+if (SOURCE/'turkey-user-mountains.json').exists():
+ # Aynı dağın katalogdaki mevcut kimliği ve oyun geçmişi korunur.
+ existing={'DAG_001','DAG_004','DAG_005','DAG_047'}
+ for f in read('turkey-user-mountains'):
+  p=f['properties']
+  if p['id'] not in existing:
+   add('TR-'+p['id'],p['ad'],'mountain','turkey',f['geometry'],aliases=[p['ad']],source='Kullanıcı tarafından sağlanan liste')
 
 # Small waterways are represented by explicit, touch-friendly center points, not invented borders.
 straits=[('BOSPORUS','İstanbul Boğazı',29.05,41.12),('DARDANELLES','Çanakkale Boğazı',26.4,40.2),('GIBRALTAR','Cebelitarık Boğazı',-5.6,35.96),('HORMUZ','Hürmüz Boğazı',56.4,26.6),('MALACCA','Malakka Boğazı',100.4,3.8),('BAB-EL-MANDEB','Babülmendep Boğazı',43.3,12.6),('BERING','Bering Boğazı',-168.9,65.8),('DOVER','Dover Boğazı',1.5,51),('MAGELLAN','Macellan Boğazı',-70.8,-53.1),('DRAKE','Drake Geçidi',-66,-57),('SUEZ','Süveyş Kanalı',32.35,30.5),('PANAMA','Panama Kanalı',-79.7,9.1),('KIEL','Kiel Kanalı',9.7,54.2),('CORINTH','Korint Kanalı',23,37.94),('SUNDA','Sunda Boğazı',105.9,-5.9),('LOMBOK','Lombok Boğazı',115.7,-8.5),('TORRES','Torres Boğazı',142,-10.5),('BASS','Bass Boğazı',146,-39.8),('TAIWAN','Tayvan Boğazı',119.5,24.5),('KOREA','Kore Boğazı',129,34.5)]

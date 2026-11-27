@@ -1,0 +1,906 @@
+{
+  "type": "FeatureCollection",
+  "name": "turkiye_daglari_ve_zirveleri",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_001",
+        "ad": "Ağrı Dağı",
+        "rakim_m": 5137
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2989,
+          39.7019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_002",
+        "ad": "Cilo Dağı",
+        "rakim_m": 4135
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9833,
+          37.4833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_003",
+        "ad": "Süphan Dağı",
+        "rakim_m": 4058
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8258,
+          38.9317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_004",
+        "ad": "Kaçkar Dağı",
+        "rakim_m": 3937
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.1611,
+          40.8358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_005",
+        "ad": "Erciyes Dağı",
+        "rakim_m": 3917
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4464,
+          38.5306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_006",
+        "ad": "Küçük Ağrı Dağı",
+        "rakim_m": 3896
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4161,
+          39.6483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_007",
+        "ad": "Aladağlar",
+        "rakim_m": 3756
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.1539,
+          37.7972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_008",
+        "ad": "Aladağlar (Kızılyar)",
+        "rakim_m": 3702
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.1833,
+          37.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_009",
+        "ad": "Mercan (Munzur) Dağları",
+        "rakim_m": 3462
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.4667,
+          39.3167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_010",
+        "ad": "Bolkar Dağları",
+        "rakim_m": 3524
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.6292,
+          37.1439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_011",
+        "ad": "Tendürek Dağı",
+        "rakim_m": 3533
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8744,
+          39.3622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_012",
+        "ad": "Verçenik Dağı",
+        "rakim_m": 3711
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.7333,
+          40.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_013",
+        "ad": "Mor Dağları",
+        "rakim_m": 3807
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2167,
+          37.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_014",
+        "ad": "Sat Dağları",
+        "rakim_m": 3537
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1167,
+          37.3167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_015",
+        "ad": "Mescit Dağları",
+        "rakim_m": 3239
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.2,
+          40.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_016",
+        "ad": "Palandöken Dağları",
+        "rakim_m": 3176
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.2858,
+          39.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_017",
+        "ad": "Kargapazarı Dağları",
+        "rakim_m": 3133
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.6,
+          40.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_018",
+        "ad": "Allahuekber Dağları",
+        "rakim_m": 3120
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.45,
+          40.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_019",
+        "ad": "Ararat (Erek) Dağı",
+        "rakim_m": 3204
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.4833,
+          38.4667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_020",
+        "ad": "Artos (Çadır) Dağı",
+        "rakim_m": 3515
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.15,
+          38.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_021",
+        "ad": "Hasan Dağı",
+        "rakim_m": 3268
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.1644,
+          38.1283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_022",
+        "ad": "Melendiz Dağları",
+        "rakim_m": 2963
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.6167,
+          38.0167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_023",
+        "ad": "Karadağ (İç Anadolu)",
+        "rakim_m": 2271
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.15,
+          37.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_024",
+        "ad": "Karacadağ (İç Anadolu)",
+        "rakim_m": 2025
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.3667,
+          37.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_025",
+        "ad": "Beydağları",
+        "rakim_m": 3070
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.1194,
+          36.6111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_026",
+        "ad": "Tahtalı Dağları (Antalya)",
+        "rakim_m": 2365
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.4372,
+          36.5361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_027",
+        "ad": "Geyik Dağları",
+        "rakim_m": 2877
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.1333,
+          36.8833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_028",
+        "ad": "Dedegöl Dağları (Anamas)",
+        "rakim_m": 2998
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3167,
+          37.6667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_029",
+        "ad": "Sultan Dağları",
+        "rakim_m": 2610
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3333,
+          38.3833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_030",
+        "ad": "Tahtalı Dağları (İç Toros)",
+        "rakim_m": 3054
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.9167,
+          38.25
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_031",
+        "ad": "Binboğa Dağları",
+        "rakim_m": 2830
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5667,
+          38.2667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_032",
+        "ad": "Nur (Amanos) Dağları",
+        "rakim_m": 2240
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.3333,
+          36.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_033",
+        "ad": "Nemrut Dağı (Adıyaman)",
+        "rakim_m": 2150
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.7408,
+          37.9806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_034",
+        "ad": "Karacadağ (Güneydoğu)",
+        "rakim_m": 1957
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.8333,
+          37.6667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_035",
+        "ad": "Mardin Dağları (Mazı Dağı)",
+        "rakim_m": 1250
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.7333,
+          37.3167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_036",
+        "ad": "Nemrut Dağı (Bitlis)",
+        "rakim_m": 2948
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.2356,
+          38.6214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_037",
+        "ad": "Soğanlı Dağları",
+        "rakim_m": 3200
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.2333,
+          40.5167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_038",
+        "ad": "Zigana Dağları",
+        "rakim_m": 2511
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.4167,
+          40.6667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_039",
+        "ad": "Giresun Dağları",
+        "rakim_m": 3095
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.8333,
+          40.5167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_040",
+        "ad": "Canik Dağları",
+        "rakim_m": 1780
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.85,
+          40.9167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_041",
+        "ad": "Küre Dağları",
+        "rakim_m": 2019
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0531,
+          41.7681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_042",
+        "ad": "Ilgaz Dağları",
+        "rakim_m": 2587
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.8711,
+          41.0778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_043",
+        "ad": "Ilgaz Dağları (Küçük Hacet)",
+        "rakim_m": 2546
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.85,
+          41.0667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_044",
+        "ad": "Köroğlu Dağları",
+        "rakim_m": 2400
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.7867,
+          40.5483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_045",
+        "ad": "Bolu Dağları",
+        "rakim_m": 1980
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.4167,
+          40.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_046",
+        "ad": "Küre Dağları (Milli Park Bölgesi)",
+        "rakim_m": 1150
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.8667,
+          41.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_047",
+        "ad": "Uludağ",
+        "rakim_m": 2543
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.2217,
+          40.0694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_048",
+        "ad": "Yıldız (Istranca) Dağları",
+        "rakim_m": 1031
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.6167,
+          41.7833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_049",
+        "ad": "Samanlı Dağları",
+        "rakim_m": 1601
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.0156,
+          40.6539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_050",
+        "ad": "Ganos Dağı (Işıklar Dağı)",
+        "rakim_m": 945
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.3167,
+          40.7833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_051",
+        "ad": "Kaz Dağları",
+        "rakim_m": 1774
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.8406,
+          39.7028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_052",
+        "ad": "Madra Dağları",
+        "rakim_m": 1344
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.05,
+          39.2833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_053",
+        "ad": "Yunt Dağları",
+        "rakim_m": 1075
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.275,
+          38.9056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_054",
+        "ad": "Bozdağlar",
+        "rakim_m": 2159
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.0833,
+          38.33
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_055",
+        "ad": "Aydın Dağları",
+        "rakim_m": 1831
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.05,
+          38.0167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_056",
+        "ad": "Menteşe Dağları",
+        "rakim_m": 1963
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.1667,
+          37.3333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_057",
+        "ad": "Spil Dağı",
+        "rakim_m": 1517
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.45,
+          38.5667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_058",
+        "ad": "Murat Dağı",
+        "rakim_m": 2312
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.6167,
+          38.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_059",
+        "ad": "Honaz Dağı",
+        "rakim_m": 2571
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.2833,
+          37.7667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DAG_060",
+        "ad": "Kula Volkanları (Divlit)",
+        "rakim_m": 750
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.6944,
+          38.5833
+        ]
+      }
+    }
+  ]
+}
