@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/sonuc.jpg" width="750" alt="Farabi Atlas oyun sonucu ekranı" />
+  <img src="docs/img/dunya.png" width="750" alt="Farabi Atlas dünya haritası, küre görünümü" />
 </p>
 
 Farabi Atlas, Türkiye ve dünya haritası üzerinde beş sınıf oyunu sunar. Okul ağında çalışır; harita API'si, CDN veya çevrimiçi font kullanmaz.
