@@ -64,7 +64,7 @@ ortak çizgi/örtüşmelerinden hesaplanır; yalnız köşe teması komşuluk sa
 
 ## Bağımsız yerel servis
 
-Üretim adresi: **http://192.168.23.20:8099/kure/** veya `http://farabi.local:8099/kure/`.
+Üretim adresi: **http://<ic-ip>:8099/kure/** veya `http://farabi.local:8099/kure/`.
 Atlas, `farabi-atlas.service` ile ayrı süreçte çalışır. Okulun `smual.app` portalını,
 9090 portunu ve internet tünelini kullanmaz. Giriş ekranına yönlendirme yoktur.
 
